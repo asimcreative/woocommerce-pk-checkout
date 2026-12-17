@@ -6,6 +6,8 @@ PK Checkout for WooCommerce is a free, open-source plugin for Pakistani WooComme
 
 [![CI](https://github.com/asimcreative/woocommerce-pk-checkout/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woocommerce-pk-checkout/actions/workflows/ci.yml) [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/) [![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-96588a.svg)](https://woocommerce.com/) [![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](#requirements)
 
+![Classic checkout on a local test store (WordPress 7.2, WooCommerce 11.3): with Pakistan and Sindh selected, the Town / City field is a searchable dropdown and typing "Hy" lists Hyderabad and Tando Allahyar](docs/screenshot-city-dropdown.png)
+
 Most Pakistani stores fight the same checkout problems: customers type "khi", "Karachi.", "karachi " and "KHI" for the same city, phone numbers arrive in five formats (and couriers reject half of them), and cash on delivery needs limits. This plugin fixes those on the classic WooCommerce checkout with no external services, no tracking and no custom database tables.
 
 ## Features
@@ -18,6 +20,12 @@ Most Pakistani stores fight the same checkout problems: customers type "khi", "K
 - **HPOS compatible.** Declares compatibility with WooCommerce High-Performance Order Storage; it never queries order tables directly.
 - **Filterable.** Every list and rule has a filter (see [Hooks](#hooks-and-filters)).
 - Translation ready (`woocommerce-pk-checkout` text domain), no external requests, no tracking, clean uninstall.
+
+## Screenshots
+
+![WooCommerce, Settings, PK Checkout tab: province order, city dropdown, filter by province, other cities and Pakistani mobile number validation](docs/screenshot-settings.png)
+
+Screenshots are from a local test store (WordPress 7.2, WooCommerce 11.3) with sample products and a test order.
 
 ## Requirements
 
