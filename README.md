@@ -1,6 +1,8 @@
-# PK Checkout for WooCommerce
+# PK Checkout for WooCommerce: Pakistani cities, mobile number validation and COD rules
 
-Checkout improvements for Pakistani WooCommerce stores: a sensible province order, a searchable city dropdown, Pakistani mobile number validation with normalisation, and cash on delivery (COD) controls.
+PK Checkout for WooCommerce is a free, open-source plugin for Pakistani WooCommerce stores that reorders the provinces, adds a searchable city dropdown, validates and normalises Pakistani mobile numbers and adds cash on delivery (COD) controls. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+**Install:** download the [latest release](https://github.com/asimcreative/woocommerce-pk-checkout/releases/latest) zip and upload it under **Plugins → Add New → Upload Plugin**, or `git clone https://github.com/asimcreative/woocommerce-pk-checkout.git` into `wp-content/plugins`.
 
 [![CI](https://github.com/asimcreative/woocommerce-pk-checkout/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woocommerce-pk-checkout/actions/workflows/ci.yml) [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/) [![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-96588a.svg)](https://woocommerce.com/) [![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](#requirements)
 
@@ -145,25 +147,49 @@ add_filter( 'pkwc_phone_is_valid', function ( $valid, $value ) {
 
 ## FAQ
 
-**Will this change my existing orders?** No. Orders are never modified. Province codes stay WooCommerce's codes, so old orders display exactly as before. Only new checkouts get the normalised phone number.
+### Is it free, and does it make any external requests or collect data?
 
-**A city is missing from the dropdown.** Keep **Other cities** enabled so customers can type it, or add it with the `pkwc_cities` filter. Pull requests that add well-known cities (with the correct province) are welcome.
+It is free and open source under GPL-2.0-or-later, and it makes no external requests. Everything, including the city list, is bundled. There is no tracking, telemetry or remote call of any kind.
 
-**Why are former FATA towns listed under Khyber Pakhtunkhwa?** FATA was merged into Khyber Pakhtunkhwa in 2018. WooCommerce still ships the `TA` (FATA) state code, so the plugin keeps it in the province list, but towns such as Parachinar, Khar, Miranshah and Wana are tagged `KP`. With province filtering on, choosing FATA lists all cities.
+### Does it work with the WooCommerce Checkout block?
 
-**A customer typed `+92 0300 1234567` and got an error.** That number has an extra `0` after the country code, which is not a valid dialled format. The error message shows the accepted formats (`0300 1234567` or `+92 300 1234567`). If you prefer to accept it, use the `pkwc_phone_is_valid` and `pkwc_normalized_phone` filters.
+Partly. The classic checkout is fully supported. On the Checkout block, the province list and server-side billing phone validation work; the city dropdown and the COD fee do not. COD min/max and city rules are applied when the order is placed but may not hide COD in the block's list beforehand. See [Block checkout support](#block-checkout-support).
 
-**Which total do the COD minimum and maximum use?** Items after discounts plus shipping, including tax, excluding fees. See [Cash on delivery](#cash-on-delivery).
+### Will this change my existing orders?
 
-**Does the COD fee update when the customer switches payment method?** Yes, on the classic checkout the plugin refreshes the order review when the payment method changes.
+No. Orders are never modified. Province codes stay WooCommerce's codes, so old orders display exactly as before. Only new checkouts get the normalised phone number.
 
-**Does it work with the "Pay for order" page?** COD rules are not applied on the order-pay page because there is no cart there; the order was already created.
+### A city is missing from the dropdown. What can I do?
 
-**Does it make any external requests or collect data?** No. Everything, including the city list, is bundled. There is no tracking, telemetry or remote call of any kind.
+Keep **Other cities** enabled so customers can type it, or add it with the `pkwc_cities` filter. Pull requests that add well-known cities (with the correct province) are welcome.
 
-**Can I translate it?** Yes. The text domain is `woocommerce-pk-checkout`; place translation files in `wp-content/languages/plugins/` or the plugin's `languages/` folder.
+### Why are former FATA towns listed under Khyber Pakhtunkhwa?
 
-**What happens on uninstall?** Deleting the plugin from the Plugins screen removes all `pkwc_` options (on every site of a multisite network). Orders are left untouched.
+FATA was merged into Khyber Pakhtunkhwa in 2018. WooCommerce still ships the `TA` (FATA) state code, so the plugin keeps it in the province list, but towns such as Parachinar, Khar, Miranshah and Wana are tagged `KP`. With province filtering on, choosing FATA lists all cities.
+
+### Why did a customer who typed `+92 0300 1234567` get an error?
+
+That number has an extra `0` after the country code, which is not a valid dialled format. The error message shows the accepted formats (`0300 1234567` or `+92 300 1234567`). If you prefer to accept it, use the `pkwc_phone_is_valid` and `pkwc_normalized_phone` filters.
+
+### Which total do the COD minimum and maximum use?
+
+Items after discounts plus shipping, including tax, excluding fees. See [Cash on delivery](#cash-on-delivery).
+
+### Does the COD fee update when the customer switches payment method?
+
+Yes, on the classic checkout the plugin refreshes the order review when the payment method changes.
+
+### Does it work with the "Pay for order" page?
+
+COD rules are not applied on the order-pay page because there is no cart there; the order was already created.
+
+### Can I translate it?
+
+Yes. The text domain is `woocommerce-pk-checkout`; place translation files in `wp-content/languages/plugins/` or the plugin's `languages/` folder.
+
+### What happens on uninstall?
+
+Deleting the plugin from the Plugins screen removes all `pkwc_` options (on every site of a multisite network). Orders are left untouched.
 
 ## Security notes
 

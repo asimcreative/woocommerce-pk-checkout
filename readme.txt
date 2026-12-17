@@ -51,29 +51,49 @@ Source code, issues and full documentation: https://github.com/asimcreative/wooc
 
 == Frequently Asked Questions ==
 
-= Does it work with the Checkout block? =
+= Is it free, and does it make any external requests or collect data? =
 
-Partly. The classic checkout is fully supported. On the Checkout block, the province list and server-side billing phone validation work; the city dropdown and the COD fee do not. COD min/max and city rules are applied when the order is placed but may not hide COD in the block's list beforehand.
+It is free and open source under GPL-2.0-or-later, and it makes no external requests. Everything, including the city list, is bundled. There is no tracking, telemetry or remote call of any kind.
 
-= Will it change my existing orders? =
+= Does it work with the WooCommerce Checkout block? =
 
-No. Orders are never modified and province codes are not changed.
+Partly. The classic checkout is fully supported. On the Checkout block, the province list and server-side billing phone validation work; the city dropdown and the COD fee do not. COD min/max and city rules are applied when the order is placed but may not hide COD in the block's list beforehand. See Block checkout support in the README.
 
-= A city is missing. =
+= Will this change my existing orders? =
 
-Keep "Other cities" enabled so customers can type it, or add it with the `pkwc_cities` filter.
+No. Orders are never modified. Province codes stay WooCommerce's codes, so old orders display exactly as before. Only new checkouts get the normalised phone number.
+
+= A city is missing from the dropdown. What can I do? =
+
+Keep Other cities enabled so customers can type it, or add it with the pkwc_cities filter. Pull requests that add well-known cities (with the correct province) are welcome.
+
+= Why are former FATA towns listed under Khyber Pakhtunkhwa? =
+
+FATA was merged into Khyber Pakhtunkhwa in 2018. WooCommerce still ships the TA (FATA) state code, so the plugin keeps it in the province list, but towns such as Parachinar, Khar, Miranshah and Wana are tagged KP. With province filtering on, choosing FATA lists all cities.
+
+= Why did a customer who typed +92 0300 1234567 get an error? =
+
+That number has an extra 0 after the country code, which is not a valid dialled format. The error message shows the accepted formats (0300 1234567 or +92 300 1234567). If you prefer to accept it, use the pkwc_phone_is_valid and pkwc_normalized_phone filters.
 
 = Which total do the COD minimum and maximum use? =
 
-Items after discounts plus shipping, including tax, excluding fees. The COD fee never affects whether COD is offered.
+Items after discounts plus shipping, including tax, excluding fees. See Cash on delivery in the README.
 
-= Does the plugin contact any external service? =
+= Does the COD fee update when the customer switches payment method? =
 
-No. The city list is bundled and there is no tracking of any kind.
+Yes, on the classic checkout the plugin refreshes the order review when the payment method changes.
 
-= What is removed on uninstall? =
+= Does it work with the "Pay for order" page? =
 
-All plugin options (prefixed `pkwc_`), on every site of a multisite network. Orders are not touched.
+COD rules are not applied on the order-pay page because there is no cart there; the order was already created.
+
+= Can I translate it? =
+
+Yes. The text domain is woocommerce-pk-checkout; place translation files in wp-content/languages/plugins/ or the plugin's languages/ folder.
+
+= What happens on uninstall? =
+
+Deleting the plugin from the Plugins screen removes all pkwc_ options (on every site of a multisite network). Orders are left untouched.
 
 == Changelog ==
 
