@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- COD minimum and maximum order totals are inclusive again when the summed cart total carries floating-point noise (for example 278.47 + 47.34 tax + 674.19 shipping adding up to 1000.0000000000001), which used to hide cash on delivery at exactly the maximum or minimum.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
