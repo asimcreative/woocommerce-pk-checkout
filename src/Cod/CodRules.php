@@ -50,11 +50,14 @@ final class CodRules {
 	 * @return bool
 	 */
 	public static function total_allowed( $total, $min, $max ) {
-		$total = (float) $total;
-		if ( null !== $min && $total < (float) $min ) {
+		// The total is a sum of floats (items, tax, shipping), so 1000 can
+		// arrive as 999.9999999999999. Round away that noise so both limits
+		// stay inclusive; no currency uses more than four decimals.
+		$total = round( (float) $total, 6 );
+		if ( null !== $min && $total < round( (float) $min, 6 ) ) {
 			return false;
 		}
-		if ( null !== $max && (float) $max > 0 && $total > (float) $max ) {
+		if ( null !== $max && (float) $max > 0 && $total > round( (float) $max, 6 ) ) {
 			return false;
 		}
 		return true;

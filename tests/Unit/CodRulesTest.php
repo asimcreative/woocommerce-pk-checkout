@@ -59,6 +59,13 @@ final class CodRulesTest extends TestCase {
 		$this->assertFalse( CodRules::total_allowed( 50000.01, null, 50000.0 ) );
 	}
 
+	public function test_limits_ignore_float_noise_in_the_summed_total() {
+		// Items + 17% tax + shipping, as CodControls adds them up.
+		$this->assertTrue( CodRules::total_allowed( 278.47 + 47.34 + 674.19, null, 1000.0 ) );
+		$this->assertTrue( CodRules::total_allowed( 283.28 + 48.16 + 668.56, 1000.0, null ) );
+		$this->assertFalse( CodRules::total_allowed( 278.47 + 47.34 + 674.20, null, 1000.0 ) );
+	}
+
 	public function test_zero_maximum_means_no_maximum() {
 		$this->assertTrue( CodRules::total_allowed( 123456, null, 0.0 ) );
 	}
