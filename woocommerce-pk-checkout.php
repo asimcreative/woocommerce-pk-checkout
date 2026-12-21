@@ -3,7 +3,7 @@
  * Plugin Name:          PK Checkout for WooCommerce
  * Plugin URI:           https://github.com/asimcreative/woocommerce-pk-checkout
  * Description:          Checkout improvements for Pakistani WooCommerce stores: ordered province list, searchable city dropdown, Pakistani mobile number validation and cash on delivery controls.
- * Version:              1.0.0
+ * Version:              1.1.0
  * Requires at least:    6.4
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PKWC_VERSION', '1.0.0' );
+define( 'PKWC_VERSION', '1.1.0' );
 define( 'PKWC_FILE', __FILE__ );
 define( 'PKWC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PKWC_URL', plugin_dir_url( __FILE__ ) );
