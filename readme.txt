@@ -4,7 +4,7 @@ Tags: woocommerce, pakistan, checkout, cash on delivery, phone validation
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,11 +97,21 @@ Deleting the plugin from the Plugins screen removes all pkwc_ options (on every 
 
 == Changelog ==
 
+= 1.1.0 - 2026-12-21 =
+
+* Added: a warning on the settings tab when the COD minimum is higher than the maximum, which hides COD for every order.
+* Fixed: COD minimum and maximum are inclusive again when the cart total carries floating-point noise.
+* Fixed: mobile numbers pasted with invisible characters, an en dash or a non-breaking hyphen are accepted.
+
 = 1.0.0 - 2026-12-16 =
 
 * Initial release: province ordering, searchable city dropdown with 164 bundled cities, Pakistani mobile validation and normalisation, COD minimum/maximum, COD fee and per-city COD hiding, HPOS compatibility declaration.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+
+Fixes COD at exactly the minimum or maximum total and mobile numbers pasted with invisible characters.
 
 = 1.0.0 =
 
