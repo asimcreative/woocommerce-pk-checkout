@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+### Added
+
+- A warning on the settings tab when the saved COD minimum is higher than the maximum. Cash on delivery was then hidden for every order without any hint why.
+
 ### Fixed
 
 - COD minimum and maximum order totals are inclusive again when the summed cart total carries floating-point noise (for example 278.47 + 47.34 tax + 674.19 shipping adding up to 1000.0000000000001), which used to hide cash on delivery at exactly the maximum or minimum.

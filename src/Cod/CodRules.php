@@ -64,6 +64,17 @@ final class CodRules {
 	}
 
 	/**
+	 * Whether no total can satisfy both limits, so that COD is never offered.
+	 *
+	 * @param float|null $min Minimum, or null for none.
+	 * @param float|null $max Maximum, or null or 0 for none.
+	 * @return bool
+	 */
+	public static function limits_conflict( $min, $max ) {
+		return null !== $min && ! self::total_allowed( $min, null, $max );
+	}
+
+	/**
 	 * Whether a city is in the blocked list (case and whitespace insensitive).
 	 *
 	 * @param string   $city    City entered by the customer.

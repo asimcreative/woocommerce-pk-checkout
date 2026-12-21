@@ -79,7 +79,7 @@ COD rules apply to WooCommerce's built-in **Cash on delivery** gateway (`cod`). 
 | Setting | Option name | Default | What it does |
 | --- | --- | --- | --- |
 | Minimum order total | `pkwc_cod_min_total` | Empty | Hides COD when the order total is below this amount. |
-| Maximum order total | `pkwc_cod_max_total` | Empty | Hides COD when the order total is above this amount. `0` or empty means no maximum. |
+| Maximum order total | `pkwc_cod_max_total` | Empty | Hides COD when the order total is above this amount. `0` or empty means no maximum. Saving a maximum below the minimum shows a warning, because COD would never be offered. |
 | COD fee | `pkwc_cod_fee` | Empty | Fixed fee added to the order when the customer chooses COD. |
 | COD fee label | `pkwc_cod_fee_label` | "Cash on delivery fee" | Label shown in the order totals. |
 | Taxable fee | `pkwc_cod_fee_taxable` | Disabled | Applies your tax settings to the fee. |

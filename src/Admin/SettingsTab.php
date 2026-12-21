@@ -76,6 +76,11 @@ final class SettingsTab {
 			return;
 		}
 		woocommerce_update_options( $this->fields() );
+
+		if ( CodRules::limits_conflict( Settings::amount( 'cod_min_total' ), Settings::amount( 'cod_max_total' ) ) ) {
+			// WooCommerce shows errors instead of its "settings saved" message, so say both.
+			\WC_Admin_Settings::add_error( __( 'Your settings have been saved, but the minimum order total for cash on delivery is higher than the maximum, so cash on delivery is never offered.', 'woocommerce-pk-checkout' ) );
+		}
 	}
 
 	/**
