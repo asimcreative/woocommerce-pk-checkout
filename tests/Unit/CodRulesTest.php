@@ -76,6 +76,20 @@ final class CodRulesTest extends TestCase {
 		$this->assertFalse( CodRules::total_allowed( 25000, 500.0, 20000.0 ) );
 	}
 
+	public function test_limits_conflict_when_the_minimum_is_above_the_maximum() {
+		$this->assertTrue( CodRules::limits_conflict( 20000.0, 500.0 ) );
+		$this->assertTrue( CodRules::limits_conflict( 500.01, 500.0 ) );
+		$this->assertFalse( CodRules::limits_conflict( 500.0, 20000.0 ) );
+		$this->assertFalse( CodRules::limits_conflict( 500.0, 500.0 ) );
+	}
+
+	public function test_limits_do_not_conflict_when_one_is_not_set() {
+		$this->assertFalse( CodRules::limits_conflict( null, null ) );
+		$this->assertFalse( CodRules::limits_conflict( null, 500.0 ) );
+		$this->assertFalse( CodRules::limits_conflict( 500.0, null ) );
+		$this->assertFalse( CodRules::limits_conflict( 500.0, 0.0 ) );
+	}
+
 	public function test_city_blocked_is_case_and_whitespace_insensitive() {
 		$blocked = array( 'Gwadar', 'Dera Ismail Khan' );
 		$this->assertTrue( CodRules::city_blocked( ' gwadar ', $blocked ) );
