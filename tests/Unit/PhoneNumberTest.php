@@ -29,6 +29,11 @@ final class PhoneNumberTest extends TestCase {
 			'non-breaking space'       => array( "0300\u{00A0}1234567" ),
 			'other network prefix'     => array( '0345-6789012' ),
 			'mixed separators'         => array( '+92-(321) 765.4321' ),
+			'direction marks'          => array( "\u{202A}+92 300 1234567\u{202C}" ),
+			'isolates'                 => array( "\u{2066}+92 300 1234567\u{2069}" ),
+			'zero-width space'         => array( "0300\u{200B}1234567" ),
+			'en dash'                  => array( "0300\u{2013}1234567" ),
+			'non-breaking hyphen'      => array( "+92\u{2011}300\u{2011}1234567" ),
 		);
 	}
 
@@ -114,6 +119,11 @@ final class PhoneNumberTest extends TestCase {
 
 	public function test_as_entered_keeps_the_original_trimmed_text() {
 		$this->assertSame( '0300-1234567', PhoneNumber::format( ' 0300-1234567 ', PhoneNumber::FORMAT_AS_ENTERED ) );
+	}
+
+	public function test_as_entered_drops_what_the_customer_cannot_see() {
+		$this->assertSame( '+92 300 1234567', PhoneNumber::format( "\u{202A}+92 300 1234567\u{202C}", PhoneNumber::FORMAT_AS_ENTERED ) );
+		$this->assertSame( '0300-1234567', PhoneNumber::format( "0300\u{2013}1234567", PhoneNumber::FORMAT_AS_ENTERED ) );
 	}
 
 	public function test_unknown_format_falls_back_to_international() {

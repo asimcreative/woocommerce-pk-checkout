@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format is b
 ### Fixed
 
 - COD minimum and maximum order totals are inclusive again when the summed cart total carries floating-point noise (for example 278.47 + 47.34 tax + 674.19 shipping adding up to 1000.0000000000001), which used to hide cash on delivery at exactly the maximum or minimum.
+- Mobile numbers pasted from a contact card, chat or PDF are accepted when they carry characters the customer cannot see, such as text direction marks or zero-width spaces, or an en dash or non-breaking hyphen instead of "-". They were rejected as invalid although they looked right.
 
 ## [1.0.0] - 2026-12-16
 

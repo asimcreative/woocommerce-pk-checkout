@@ -15,7 +15,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Validates and normalises Pakistani mobile numbers.
  *
- * Accepted inputs (after removing spaces, dashes, parentheses and dots):
+ * Accepted inputs (after removing spaces, dashes, parentheses, dots and
+ * invisible characters):
  * 03001234567, +923001234567, 923001234567 and 00923001234567.
  */
 final class PhoneNumber {
@@ -40,14 +41,33 @@ final class PhoneNumber {
 	}
 
 	/**
+	 * Remove invisible characters and turn typographic dashes into "-".
+	 *
+	 * Numbers copied from a contact card, a chat or a PDF often carry text
+	 * direction marks, zero-width characters or an en dash. The customer cannot
+	 * see them, so they must not make a correct number invalid.
+	 *
+	 * @param string $raw Raw input.
+	 * @return string
+	 */
+	public static function tidy( $raw ) {
+		$clean = preg_replace(
+			array( '/[\x{00AD}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}\x{2066}-\x{2069}\x{FEFF}]+/u', '/[\x{2010}-\x{2015}\x{2212}]/u' ),
+			array( '', '-' ),
+			(string) $raw
+		);
+		// preg_replace() returns null for invalid UTF-8; treat that as empty.
+		return null === $clean ? '' : trim( $clean );
+	}
+
+	/**
 	 * Remove spaces (including non-breaking spaces), dashes, parentheses and dots.
 	 *
 	 * @param string $raw Raw input.
 	 * @return string
 	 */
 	public static function strip( $raw ) {
-		$raw   = trim( (string) $raw );
-		$clean = preg_replace( '/[\s\x{00A0}\-().]+/u', '', $raw );
+		$clean = preg_replace( '/[\s\x{00A0}\-().]+/u', '', self::tidy( $raw ) );
 		// preg_replace() returns null for invalid UTF-8; treat that as empty.
 		return null === $clean ? '' : $clean;
 	}
@@ -93,7 +113,7 @@ final class PhoneNumber {
 			case self::FORMAT_LOCAL:
 				return '0' . $subscriber;
 			case self::FORMAT_AS_ENTERED:
-				return trim( (string) $raw );
+				return self::tidy( $raw );
 			case self::FORMAT_INTERNATIONAL:
 			default:
 				return '+92' . $subscriber;

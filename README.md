@@ -66,7 +66,7 @@ All options live under **WooCommerce → Settings → PK Checkout**. Each is sto
 | Save numbers as | `pkwc_phone_format` | International | `international` saves `+923001234567`, `local` saves `03001234567`, `as_entered` validates but keeps what the customer typed. |
 | Shipping phone | `pkwc_phone_validate_shipping` | Enabled | Also validates the optional shipping phone field (only when your store shows it and the customer ships to a different address). |
 
-Validation regex, applied after removing spaces, dashes, parentheses and dots:
+Validation regex, applied after removing spaces, dashes (also the typographic ones), parentheses, dots and the invisible characters that come along when a number is copied from a contact card or a chat:
 
 ```
 ^(?:\+92|0092|92|0)(3\d{9})$
